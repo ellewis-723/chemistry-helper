@@ -956,3 +956,4 @@ assert_equal(choose_tool(new_state(), YIELD_CHOICE).state.components, [])
 
 
 start_server(new_state())
+
