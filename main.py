@@ -19,15 +19,22 @@ BALANCE_CHOICE: str = "Balance an equation"
 YIELD_CHOICE: str = "Calculate a yield"
 REACTANT: str = "reactant"
 PRODUCT: str = "product"
+PERIODIC_TABLE_IMAGE: str = "periodic_table.png"
 
 set_website_title("Chemistry Helper")
 set_site_information(
-    author="Elena Lewis",
-    description="Balance chemical equations and calculate percent yield.",
+    author="Elena Lewis (ellewis@udel.edu)",
+    description="Chemistry Helper balances chemical equations and "
+                "calculates theoretical and percent yield, with a "
+                "step-by-step explanation of every result.",
     sources="Drafter documentation (drafter-edu.github.io/drafter). "
-            "LLM conversation: llm_conversation.md",
-    planning=["compsci_projectdesign.pdf","pickaproject.pdf"],
-    links=["https://github.com/ellewis-723/chemistry-helper"],
+            "LLM conversation: llm_conversation.md. "
+            "Periodic table image by Fabio Crameri via s-ink.org.",
+    planning=["compsci_projectdesign.pdf", "pickaproject.pdf"],
+    links=[
+        "https://github.com/ellewis-723/chemistry-helper",
+        "YOUR_VIDEO_URL_HERE",
+    ],
 )
 hide_debug_information()
 set_website_framed(False)
@@ -39,18 +46,36 @@ set_website_framed(False)
 
 # Global constants (allowed by the project requirements).
 ATOMIC_MASSES: dict[str, float] = {
-    "H": 1.008, "He": 4.0026, "Li": 6.94, "Be": 9.0122, "B": 10.81,
-    "C": 12.011, "N": 14.007, "O": 15.999, "F": 18.998, "Ne": 20.180,
-    "Na": 22.990, "Mg": 24.305, "Al": 26.982, "Si": 28.085,
-    "P": 30.974, "S": 32.06, "Cl": 35.45, "Ar": 39.948, "K": 39.098,
-    "Ca": 40.078, "Sc": 44.956, "Ti": 47.867, "V": 50.942,
-    "Cr": 51.996, "Mn": 54.938, "Fe": 55.845, "Co": 58.933,
-    "Ni": 58.693, "Cu": 63.546, "Zn": 65.38, "Ga": 69.723,
-    "Ge": 72.630, "As": 74.922, "Se": 78.971, "Br": 79.904,
-    "Kr": 83.798, "Rb": 85.468, "Sr": 87.62, "Ag": 107.87,
-    "Sn": 118.71, "I": 126.90, "Ba": 137.33, "W": 183.84,
-    "Pt": 195.08, "Au": 196.97, "Hg": 200.59, "Pb": 207.2,
-    "U": 238.03,
+    "H": 1.008, "He": 4.0026, "Li": 6.94, "Be": 9.0122,
+    "B": 10.81, "C": 12.011, "N": 14.007, "O": 15.999,
+    "F": 18.998, "Ne": 20.18, "Na": 22.99, "Mg": 24.305,
+    "Al": 26.982, "Si": 28.085, "P": 30.974, "S": 32.06,
+    "Cl": 35.45, "Ar": 39.948, "K": 39.098, "Ca": 40.078,
+    "Sc": 44.956, "Ti": 47.867, "V": 50.942, "Cr": 51.996,
+    "Mn": 54.938, "Fe": 55.845, "Co": 58.933, "Ni": 58.693,
+    "Cu": 63.546, "Zn": 65.38, "Ga": 69.723, "Ge": 72.63,
+    "As": 74.922, "Se": 78.971, "Br": 79.904, "Kr": 83.798,
+    "Rb": 85.468, "Sr": 87.62, "Y": 88.906, "Zr": 91.224,
+    "Nb": 92.906, "Mo": 95.96, "Tc": 98, "Ru": 101.07,
+    "Rh": 102.906, "Pd": 106.42, "Ag": 107.87, "Cd": 112.411,
+    "In": 114.818, "Sn": 118.71, "Sb": 121.76, "Te": 127.6,
+    "I": 126.9, "Xe": 131.293, "Cs": 132.905, "Ba": 137.33,
+    "La": 138.905, "Ce": 140.116, "Pr": 140.908, "Nd": 144.242,
+    "Pm": 145, "Sm": 150.36, "Eu": 151.964, "Gd": 157.25,
+    "Tb": 158.925, "Dy": 162.5, "Ho": 164.93, "Er": 167.259,
+    "Tm": 168.934, "Yb": 173.054, "Lu": 174.967, "Hf": 178.49,
+    "Ta": 180.948, "W": 183.84, "Re": 186.207, "Os": 190.23,
+    "Ir": 192.217, "Pt": 195.08, "Au": 196.97, "Hg": 200.59,
+    "Tl": 204.383, "Pb": 207.2, "Bi": 208.98, "Po": 210,
+    "At": 210, "Rn": 222, "Fr": 223, "Ra": 226,
+    "Ac": 227, "Th": 232.038, "Pa": 231.036, "U": 238.03,
+    "Np": 237, "Pu": 244, "Am": 243, "Cm": 247,
+    "Bk": 247, "Cf": 251, "Es": 252, "Fm": 257,
+    "Md": 258, "No": 259, "Lr": 262, "Rf": 261,
+    "Db": 262, "Sg": 266, "Bh": 264, "Hs": 267,
+    "Mt": 268, "Ds": 271, "Rg": 272, "Cn": 285,
+    "Nh": 284, "Fl": 289, "Mc": 288, "Lv": 292,
+    "Ts": 295, "Og": 294,
 }
 # Longest arrows first so "<->" is replaced before "->".
 ARROWS: list[str] = ["<->", "-->", "->", "=>", "→", "="]
@@ -602,6 +627,8 @@ def make_balance_page(state: State, message: str) -> Page:
         "Type an equation using an arrow, like: C3H8 + O2 -> CO2 + H2O",
         "Capital letters matter (Co is cobalt, CO is carbon monoxide). "
         "Parentheses like Ca(OH)2 work too.",
+        Image(PERIODIC_TABLE_IMAGE, width=900),
+        LineBreak(),
         TextBox("equation_text", state.equation_text),
         LineBreak(),
     ]
@@ -929,4 +956,3 @@ assert_equal(choose_tool(new_state(), YIELD_CHOICE).state.components, [])
 
 
 start_server(new_state())
-
