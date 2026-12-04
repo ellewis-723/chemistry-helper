@@ -33,7 +33,7 @@ set_site_information(
     planning=["compsci_projectdesign.pdf", "pickaproject.pdf"],
     links=[
         "https://github.com/ellewis-723/chemistry-helper",
-        "YOUR_VIDEO_URL_HERE",
+        "https://drive.google.com/file/d/1KkvUTxjW4XB590HFKO4UOv0JrGhucg_q/view?usp=sharing",
     ],
 )
 hide_debug_information()
